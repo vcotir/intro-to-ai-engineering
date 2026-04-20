@@ -1,3 +1,6 @@
+import dotenv from "dotenv"
+dotenv.config();
+
 import openai from "openai";
 import express from "express";
 
