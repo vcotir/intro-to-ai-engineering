@@ -1,15 +1,3 @@
-/*
-    Event handler on request from front-end
-    Responses API request
-    
-*/
-import openai from 'openai'
-const client = new openai({
-    apiKey: process.env.AI_KEY, 
-    baseUrl: process.env.AI_URL,
-    dangerouslyAllowBrowser: true
-});
-
 const form = document.getElementById('lang-select')
 
 const $initialTranslate = document.getElementById('initial-translate')
@@ -59,23 +47,23 @@ form.addEventListener("submit", async (e) => {
     console.log('payload', payload)
     console.log('targetLanguage', payload.targetLanguage)
     
-    // Make request to OpenAI response API
+    // Make request to the Express backend, which calls OpenAI.
     try {
-        const response = await client.responses.create({
-            model: process.env.AI_MODEL,
-            instructions: `You are a translator. From any language you support to: ${payload.targetLanguage}`,
-            input: `${payload.startingText}`
+        const response = await fetch('/response', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
         })
-        console.log(response.output_text)
-    
-            //  Send text to translate, grab language translating to - send both to AI
-            // Create system prompt
-                // New prompt
-        // Output on return field
-        // After get output - display on output well
-            // Change button to "Do Again :)"
-            
-        $translatedText.innerText = response.output_text
+
+        const data = await response.json()
+
+        if (!response.ok) {
+            throw new Error(data.error || 'Translation failed')
+        }
+        
+        $translatedText.innerText = data.translation
         
     } catch (err) {
         console.error('An unhandled error has occured!', err)
