@@ -1,0 +1,36 @@
+body {
+  margin: 0
+}
+
+.hero-banner {
+  background-image: url("assets/worldmap.png"); 
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  padding: 5% 0;
+}
+
+.hero-banner * {
+  margin: 0 auto;
+}
+.hero-banner .mascot {
+  grid-row: 1;
+  grid-column: 1 / 1;
+}
+
+.hero-banner .mascot img{
+  max-width: 150px;
+}
+
+.hero-banner .text {
+  grid-row: 1;
+  grid-column: 2 / 4;
+}
+
+#map {
+  width: 100%;
+}
+
+.d-none {
+  display: none;
+}
