@@ -1,6 +1,7 @@
 {
   "name": "Scrim-s05rqc4",
   "description": "https://scrimba.com/the-ai-engineer-path-c02v/~0o/s0as85jadd/head",
+  "type": "module",
   "scripts": {
     "start": "vite",
     "dev": "vite",
