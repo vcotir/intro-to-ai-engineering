@@ -1,89 +1,110 @@
 <!doctype html>
-<html>
+<html lang="en">
     <head>
-        <link rel="stylesheet" href="index.css">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-
-
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PollyGlot</title>
+        <link rel="stylesheet" href="index.css" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
     </head>
     <body>
         <script src="index.js" type="module"></script>
+
+        <main class="page-shell">
             <section class="hero-banner">
-                <div class="mascot"> 
-                    <img src="assets/parrot.png" />
-                </div>
-                <div class="text">
+                <div class="hero-copy">
+                    <span class="hero-kicker">AI Translation Studio</span>
                     <h1>PollyGlot</h1>
-                    <aside>Perfect Translation Every Time</aside>
+                    <p class="hero-description">Translate everyday text into French, Japanese, or Spanish with a fast backend-powered workflow.</p>
+                </div>
+                <div class="mascot">
+                    <img src="assets/parrot.png" alt="PollyGlot parrot mascot" />
                 </div>
             </section>
-            
-            <section class="container mt-3 p-4 w-50 border border-black rounded">
-                <h2 class="text-primary">Text to Translate</h2>
-                <div class="d-flex flex-row">
-                    <form id="lang-select" name="langForm">
-                        <fieldset>  
-                                <section>
-                                    <div class="translate-from">
-                                        <textarea name="startingText"></textarea>
-                                    </div>
-                                </section>
-                                <div class="d-flex flex-column">
-                                    <div id="initial-translate">
-                                        <p class="h-2 text-primary">Select language</p>
-                                            <div>
-                                                <input type="radio" value="french" name="targetLanguage" id="langChoice1" checked/>
-                                                    <label for="langChoice1">French</label>
-                                                    <img src="assets/fr-flag.png" class="border border-black"/>
-                                            </div>
-                                            <div>
-                                                <input type="radio" value="japanese" name="targetLanguage" id="langChoice2"/>
-                                                    <label for="langChoice2">Japanese</label>
-                                                    <img src="assets/jpn-flag.png" class="border border-black" />
-                                            </div>
-                                            <div>
-                                                <input type="radio" value="spanish" name="targetLanguage" id="langChoice3"/>
-                                                    <label for="langChoice3">Spanish</label>
-                                                    <img src="assets/sp-flag.png" class="border border-black"/>
-                                            </div>
 
-                                            <button id="translate-btn" type="submit" class="mt-3 btn btn-primary btn-lg">Translate</button>
-                                        </div>
-                                    </div>
-                                <div id="loading-section" class="d-none">
-                                    Loading please wait...
-                                    <div class="spinner-border ml-2" role="status">
-                                        <span class="visually-hidden">Loading...</span>
-                                    </div>
+            <section class="translator-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="section-eyebrow">Input</p>
+                        <h2>Text to Translate</h2>
+                    </div>
+                    <p class="section-copy">Paste or type your text, choose a target language, and PollyGlot will handle the rest.</p>
+                </div>
+
+                <div class="translator-layout">
+                    <form id="lang-select" name="langForm" class="translator-form">
+                        <fieldset>
+                            <label class="field-label" for="starting-text">Source text</label>
+                            <div class="translate-from">
+                                <textarea id="starting-text" name="startingText" placeholder="Enter the text you want translated..."></textarea>
+                            </div>
+
+                            <div id="initial-translate">
+                                <p class="field-label language-label">Choose a language</p>
+                                <div class="language-options">
+                                    <label class="language-option" for="langChoice1">
+                                        <span class="option-main">
+                                            <input type="radio" value="french" name="targetLanguage" id="langChoice1" checked />
+                                            <span>French</span>
+                                        </span>
+                                        <img src="assets/fr-flag.png" alt="French flag" class="border border-black" />
+                                    </label>
+
+                                    <label class="language-option" for="langChoice2">
+                                        <span class="option-main">
+                                            <input type="radio" value="japanese" name="targetLanguage" id="langChoice2" />
+                                            <span>Japanese</span>
+                                        </span>
+                                        <img src="assets/jpn-flag.png" alt="Japanese flag" class="border border-black" />
+                                    </label>
+
+                                    <label class="language-option" for="langChoice3">
+                                        <span class="option-main">
+                                            <input type="radio" value="spanish" name="targetLanguage" id="langChoice3" />
+                                            <span>Spanish</span>
+                                        </span>
+                                        <img src="assets/sp-flag.png" alt="Spanish flag" class="border border-black" />
+                                    </label>
                                 </div>
+
+                                <button id="translate-btn" type="submit" class="mt-3 btn btn-primary btn-lg action-button">Translate</button>
+                            </div>
+
+                            <div id="loading-section" class="loading-panel d-none">
+                                <span>Loading, please wait...</span>
+                                <div class="spinner-border" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
                         </fieldset>
                     </form>
-                    </div>
+
                     <div class="translation-field d-none">
-                        <p class="h-2 text-primary">Your translation</p>
-                        <textarea id="translated-text" disabled>
-                        </textarea>
-                        <section id="translate-again" class="d-none">
-                            <button id="translate-btn" class="mt-3 btn btn-primary btn-lg">Start Over</button>
-                        </section>
+                        <div class="result-panel">
+                            <p class="section-eyebrow">Output</p>
+                            <p class="field-label">Your translation</p>
+                            <textarea id="translated-text" disabled></textarea>
+                            <section id="translate-again" class="d-none">
+                                <button class="mt-3 btn btn-outline-primary btn-lg action-button" type="button">Start Over</button>
+                            </section>
+                        </div>
                     </div>
+                </div>
             </section>
-        </section>
+        </main>
+
         <div class="toast-container position-fixed bottom-0 end-0 p-3">
             <div id="error-toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
                 <div class="toast-header">
-                <strong class="me-auto">Uh oh</strong>
-                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                    <strong class="me-auto">Uh oh</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
                 </div>
                 <div class="toast-body">
                     An unknown error has occurred...
                 </div>
             </div>
-            </div>
+        </div>
+
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     </body>
 </html>
-<!-- Text to translate front-end -->
-<!-- Language selection input fields -->
-<!-- Translation button -->
-<!-- Send  -->
