@@ -8,7 +8,6 @@
     </head>
     <body>
         <script src="index.js" type="module"></script>
-        
             <section class="hero-banner">
                 <div class="mascot"> 
                     <img src="assets/parrot.png" />
@@ -19,7 +18,7 @@
                 </div>
             </section>
             
-            <section class="container mt-3 w-50 border border-black rounded">
+            <section class="container mt-3 p-4 w-50 border border-black rounded">
                 <h2 class="text-primary">Text to Translate</h2>
                 <div class="d-flex flex-row">
                     <form id="lang-select" name="langForm">
@@ -35,17 +34,17 @@
                                             <div>
                                                 <input type="radio" value="french" name="targetLanguage" id="langChoice1" checked/>
                                                     <label for="langChoice1">French</label>
-                                                    <img src="assets/fr-flag.png" />
+                                                    <img src="assets/fr-flag.png" class="border border-black"/>
                                             </div>
                                             <div>
                                                 <input type="radio" value="japanese" name="targetLanguage" id="langChoice2"/>
                                                     <label for="langChoice2">Japanese</label>
-                                                    <img src="assets/jpn-flag.png" />
+                                                    <img src="assets/jpn-flag.png" class="border border-black" />
                                             </div>
                                             <div>
                                                 <input type="radio" value="spanish" name="targetLanguage" id="langChoice3"/>
                                                     <label for="langChoice3">Spanish</label>
-                                                    <img src="assets/sp-flag.png" />
+                                                    <img src="assets/sp-flag.png" class="border border-black"/>
                                             </div>
 
                                             <button id="translate-btn" type="submit" class="mt-3 btn btn-primary btn-lg">Translate</button>
